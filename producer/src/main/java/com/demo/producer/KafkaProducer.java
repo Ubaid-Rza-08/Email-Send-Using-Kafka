@@ -1,28 +1,24 @@
 package com.demo.producer;
 
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 
 @RestController
 @RequestMapping("/api")
 public class KafkaProducer {
 
-    private final KafkaTemplate<String, RiderLocation> kafkaTemplate;
+    private final KafkaTemplate<String, Email> kafkaTemplate;
 
-    public KafkaProducer(KafkaTemplate<String, RiderLocation> kafkaTemplate) {
+    public KafkaProducer(KafkaTemplate<String, Email> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 //
     @PostMapping("/send")
-    public String sendMessage(@RequestParam String message) {
-        RiderLocation location
-                = new RiderLocation("rider123", 28.61, 77.23);
-        kafkaTemplate.send("my-topic-new", location);
-        return "Message sent: " + location.getRiderId();
+    public String sendMessage(@RequestBody Email email) {
+
+        kafkaTemplate.send("my-topic-new", email);
+        return "Message sent: " + email.getTo();
     }
 
 //    private final KafkaTemplate<String,String> kafkaTemplate;
